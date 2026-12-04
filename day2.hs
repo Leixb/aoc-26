@@ -10,12 +10,12 @@ order = "roygbv"
 start = 0
 len = length order
 
-toN c = elemIndex c order
+toN c
+   | order !! start == c = Just len
+   | otherwise = elemIndex c order
 
 parse :: String -> [Int]
 parse = mapMaybe toN
-
-part2 = const 0
 
 next cur target
     | d <= 0 = cur + d + len
@@ -24,6 +24,7 @@ next cur target
     d = target - (cur `mod` len)
 
 part1 = foldl' next start
+part2 = part1 . sortBy (comparing Down)
 
 main :: IO ()
 main = getContents >>= print . (part1 &&& part2) . parse
