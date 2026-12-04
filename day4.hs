@@ -7,6 +7,7 @@ import Data.List
 import Data.Maybe (mapMaybe)
 import Data.Text qualified as T
 import Data.Text.IO qualified as TIO
+import Control.Arrow ((&&&))
 
 getPattern w = msum $ pattern w <$> [1 ..]
 
@@ -26,5 +27,8 @@ matches a b = case (a, b) of
   (a, '?') -> Just a
   (a, b) -> if a == b then Just a else Nothing
 
+part1 = sum . mapMaybe getPattern
+part2 = getPattern . T.concat
+
 main :: IO ()
-main = TIO.getContents >>= print . sum . mapMaybe getPattern . T.lines
+main = TIO.getContents >>= print . (part1 &&& part2) . T.lines
