@@ -1,6 +1,7 @@
 module Main where
 
 import Data.Char (isDigit)
+import Control.Arrow
 import Data.Functor
 import Data.Set qualified as S
 import Data.Text qualified as T
@@ -49,4 +50,13 @@ part1 fl = S.foldl' (+) 0 $ step1 $ step1 $ step1 (S.singleton 0)
   where
     step1 n = S.fromList $ S.toList n >>= (\x -> ($ x) <$> fl)
 
-main = getContents >>= print . part1 . parse
+part2 fl = S.foldl' (+) 0 $ converge (S.singleton 0)
+  where
+    converge s
+      | s' == s = s
+      | otherwise = converge s'
+      where
+        s' = step1 s
+    step1 n = S.fromList $ S.toList n >>= (\x -> filter (<10000) $ ($ x) <$> fl)
+
+main = getContents >>= print . (part1 &&& part2) . parse
